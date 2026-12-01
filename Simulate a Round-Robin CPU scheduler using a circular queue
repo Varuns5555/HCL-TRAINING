@@ -1,0 +1,26 @@
+
+from collections import deque
+
+processes = [5, 3, 1]
+time_quantum = 2
+
+queue = deque()
+
+for i in range(len(processes)):
+    queue.append([i + 1, processes[i]])
+
+while queue:
+
+    process = queue.popleft()
+
+    pid = process[0]
+    burst = process[1]
+
+    if burst > time_quantum:
+        burst = burst - time_quantum
+        print("P", pid, "executes for", time_quantum)
+        queue.append([pid, burst])
+
+    else:
+        print("P", pid, "executes for", burst)
+        print("P", pid, "completed")
